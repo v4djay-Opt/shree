@@ -1,0 +1,14 @@
+.DS_Store
+Thumbs.db
+*.log
+
+# Local browser/agent audit leftovers
+.browser-*
+.viewport-*
+.cua-api.json
+.page-api.json
+.tab-api.json
+.mobile-menu-audit-*
+.mobile-state-before.json
+audit-mobile-home*
+.audit-mobile-home*

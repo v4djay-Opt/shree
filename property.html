@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Property Details | Shree Properties &amp; Interiors</title>
+  <meta name="description" content="View complete details of this property including price, location, floor plans, amenities and site visit booking.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://www.shreeproperties.com/property.html">
+
+  <meta property="og:title" content="Property Details | Shree Properties & Interiors">
+  <meta property="og:description" content="View complete details of this property including price, location, floor plans and amenities.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.shreeproperties.com/property.html">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Property Details | Shree Properties & Interiors">
+  <meta name="twitter:description" content="View complete details of this property.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/main.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+
+  <script type="application/ld+json" id="schema-property">
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": "Property Details",
+    "description": "Property listing on Shree Properties & Interiors"
+  }
+  </script>
+</head>
+<body class="has-sticky-cta">
+  <header class="site-header" data-header></header>
+
+  <main id="main-content" data-property-detail>
+    <!-- Hero (populated by JS) -->
+    <section class="hero" id="property-hero" aria-label="Property hero">
+      <div class="container"><div class="empty-state"><h2>Loading property details...</h2></div></div>
+    </section>
+
+    <!-- Quick Info + Enquiry -->
+    <section class="section" aria-labelledby="info-heading">
+      <div class="container">
+        <div class="property-detail-grid">
+          <div>
+            <div id="quick-info" class="mb-xl">
+              <!-- Populated by JS -->
+            </div>
+            <div id="about-project" class="mb-xl">
+              <!-- Populated by JS -->
+            </div>
+            <div id="highlights" class="mb-xl">
+              <!-- Populated by JS -->
+            </div>
+            <div id="amenities" class="mb-xl">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+          <aside>
+            <div id="enquiry" class="enquiry-card">
+              <h3 class="enquiry-card-title">Enquire Now</h3>
+              <p class="enquiry-card-subtitle">Schedule a site visit or request more details.</p>
+              <form data-validate action="#" method="POST">
+                <div class="form-group">
+                  <label for="name">Full Name</label>
+                  <input type="text" id="name" name="name" required placeholder="Your name" autocomplete="name">
+                </div>
+                <div class="form-group">
+                  <label for="phone">Phone Number</label>
+                  <input type="tel" id="phone" name="phone" required placeholder="10-digit mobile number" autocomplete="tel">
+                </div>
+                <div class="form-group">
+                  <label for="property-field">Property</label>
+                  <input type="text" id="property-field" name="property" readonly>
+                </div>
+                <div class="form-group">
+                  <label for="message">Message / Preferred Time</label>
+                  <textarea id="message" name="message" placeholder="When can we reach you? Any specific question?"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg w-full">Schedule Site Visit</button>
+              </form>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="section bg-neutral" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">Gallery</span>
+          <h2 id="gallery-heading" class="section-title">Project Gallery</h2>
+        </div>
+        <div id="gallery-grid" class="gallery-grid">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Floor Plans -->
+    <section class="section" aria-labelledby="floorplans-heading" id="floor-plans-section">
+      <div class="container">
+        <div id="floor-plans">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Location -->
+    <section class="section bg-neutral" id="location-section" aria-labelledby="location-heading">
+      <!-- Populated by JS -->
+    </section>
+
+    <!-- RERA -->
+    <section class="section" id="rera-section" aria-labelledby="rera-heading">
+      <!-- Populated by JS -->
+    </section>
+
+    <!-- Final CTA -->
+    <section class="section bg-dark final-cta">
+      <div class="container">
+        <span class="section-label">Next Step</span>
+        <h2 class="section-title mx-auto">Have questions about this property?</h2>
+        <p class="section-description mx-auto">Call or WhatsApp us for immediate assistance or schedule a site visit.</p>
+        <div class="btn-group justify-center mt-xl">
+          <a href="tel:+919999999999" class="btn btn-primary btn-lg">Call Now</a>
+          <a href="properties.html" class="btn btn-outline-light btn-lg">View More Properties</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Sticky Mobile CTA -->
+  <div id="sticky-mobile-cta" class="sticky-mobile-cta hide-desktop" aria-label="Quick contact">
+    <!-- Populated by JS -->
+  </div>
+
+  <footer class="site-footer" data-footer></footer>
+
+  <script src="js/config.js" defer></script>
+<script src="js/security.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="js/properties.js" defer></script>
+  <script src="js/property-detail.js" defer></script>
+  <script src="js/forms.js" defer></script>
+  <script src="js/tracking.js" defer></script>
+</body>
+</html>

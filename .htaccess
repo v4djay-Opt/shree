@@ -1,0 +1,118 @@
+# ============================================
+# Shree Properties & Interiors - Apache Security Config
+# For shared hosting / cPanel environments
+# ============================================
+
+# Disable directory browsing
+Options -Indexes
+
+# Hide Apache version from error pages
+ServerSignature Off
+
+# ----------------------------------------------------------------------
+# Force HTTPS
+# ----------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Redirect HTTP to HTTPS (also handles Cloudflare flexible SSL)
+    RewriteCond %{HTTPS} off
+    RewriteCond %{HTTP:X-Forwarded-Proto} !https
+    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ----------------------------------------------------------------------
+# Security Headers
+# ----------------------------------------------------------------------
+<IfModule mod_headers.c>
+    # Prevent MIME sniffing
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Clickjacking protection (CSP frame-ancestors is the primary control)
+    Header always set X-Frame-Options "DENY"
+
+    # XSS filter (legacy fallback)
+    Header always set X-XSS-Protection "1; mode=block"
+
+    # Referrer policy
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Restrict browser feature usage
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=(), vr=(), accelerometer=(), gyroscope=()"
+
+    # HSTS - only enable if HTTPS is fully configured and stable.
+    # Uncomment after confirming HTTPS works everywhere:
+    # Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+
+    # Content Security Policy
+    # Adjust if you add new external scripts, images or embed sources.
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' https://www.googletagmanager.com https://www.google-analytics.com https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; frame-src https://www.google.com https://www.googletagmanager.com; connect-src 'self' https://api.web3forms.com https://www.google-analytics.com https://www.googletagmanager.com https://region1.google-analytics.com https://region2.google-analytics.com; base-uri 'self'; form-action 'self' https://formsubmit.co https://api.web3forms.com; frame-ancestors 'none'; upgrade-insecure-requests"
+</IfModule>
+
+# ----------------------------------------------------------------------
+# Block common malicious probe requests (WordPress, admin, config files)
+# These paths do not exist on this static site.
+# ----------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Common WordPress / admin / config probes
+    RewriteCond %{REQUEST_URI} ^/(wp-admin|wp-login\.php|xmlrpc\.php|phpmyadmin|admin|config|\.env|\.git|\.svn|\.hg|\.htaccess|\.htpasswd|composer\.json|composer\.lock|package\.json|package-lock\.json|yarn\.lock) [NC,OR]
+    RewriteCond %{THE_REQUEST} \.env[\s?/] [NC,OR]
+    RewriteCond %{QUERY_STRING} \.env [NC]
+    RewriteRule ^ - [F,L]
+</IfModule>
+
+# ----------------------------------------------------------------------
+# Deny access to sensitive file patterns
+# ----------------------------------------------------------------------
+<FilesMatch "\.(env|git|gitignore|gitattributes|bak|old|backup|tmp|temp|log|sql|sqlite|ini|map|phar|phtml|inc|sh|cgi|pl|py|rb|yml|yaml)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order allow,deny
+        Deny from all
+    </IfModule>
+</FilesMatch>
+
+# Deny access to sensitive dotfiles not already covered above
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)\.(git|env|htaccess|htpasswd|svn|hg)/?.*$ - [F,L]
+</IfModule>
+
+# ----------------------------------------------------------------------
+# MIME type safety
+# ----------------------------------------------------------------------
+<IfModule mod_mime.c>
+    AddType application/json .json
+    AddType application/javascript .js
+</IfModule>
+
+# ----------------------------------------------------------------------
+# Optional: prevent hotlinking of images (uncomment only if needed)
+# This can break Google Images / social sharing previews.
+# ----------------------------------------------------------------------
+# <IfModule mod_rewrite.c>
+#     RewriteEngine On
+#     RewriteCond %{HTTP_REFERER} !^$
+#     RewriteCond %{HTTP_REFERER} !^https?://(www\.)?yourdomain\.com [NC]
+#     RewriteRule \.(jpg|jpeg|png|gif|svg|webp|avif)$ - [F,L]
+# </IfModule>
+
+# ----------------------------------------------------------------------
+# Compression and caching for performance (no security impact)
+# ----------------------------------------------------------------------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json text/plain text/xml
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 6 months"
+    ExpiresByType image/png "access plus 6 months"
+    ExpiresByType image/svg+xml "access plus 6 months"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
