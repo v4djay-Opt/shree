@@ -7,10 +7,10 @@
 
 return [
     // Replace with the actual email address where enquiries should be sent.
-    'to_email' => '',
+    'to_email' => 'info@shriganeshrealty.com',
 
     // Replace with a valid sender address on your domain.
-    'from_email' => '',
+    'from_email' => 'info@shriganeshrealty.com',
 
     // Honeypot field name. Must match the frontend config in js/config.js.
     'honeypot_field' => 'website',

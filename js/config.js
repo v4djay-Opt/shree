@@ -10,12 +10,13 @@ const SITE_CONFIG = {
   shortDescription: 'Premium real estate and complete home interior solutions in Gurgaon and Delhi NCR.',
 
   // Contact details (single source of truth)
-  phone: '+91-99999-99999',
-  whatsappNumber: '+91-99999-99999',
-  email: 'info@shreeproperties.com',
-  address: 'Gurugram, Haryana, India',
-  googleMapsLink: 'https://maps.google.com/?q=Gurugram,Haryana',
-  googleMapsEmbed: 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224345.8979696547!2d76.82714635!3d28.5269961!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390d19d582e8a375%3A0x4187c36f65034750!2sGurugram%2C%20Haryana!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin',
+  phone: '+91-98101-30375',
+  phoneAlt: '+91-93555-20341',
+  whatsappNumber: '+91-98101-30375',
+  email: 'info@shriganeshrealty.com',
+  address: 'Shop no.1, Near DLF Gardencity-93, Hayatpur, Gurugram - 122505',
+  googleMapsLink: 'https://maps.google.com/?q=Shop+no.1,+Near+DLF+Gardencity-93,+Hayatpur,+Gurugram+122505',
+  googleMapsEmbed: 'https://www.google.com/maps?q=Shop+no.1%2C+Near+DLF+Gardencity-93%2C+Hayatpur%2C+Gurugram+122505&output=embed',
 
   // Business hours
   businessHours: 'Monday - Saturday: 10:00 AM - 7:00 PM',
@@ -107,7 +108,7 @@ const SITE_CONFIG = {
     // Set to true to use FormSubmit.co service
     useFormSubmit: false,
     // Your FormSubmit email, e.g. your-email@example.com
-    formSubmitEmail: '',
+    formSubmitEmail: 'info@shriganeshrealty.com',
     // Set to true to use Web3Forms
     useWeb3Forms: false,
     // Your Web3Forms access key from https://web3forms.com/

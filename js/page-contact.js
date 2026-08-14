@@ -11,11 +11,20 @@
     const sec = window.SECURITY || {};
 
     if (cfg.phone) {
-      const phoneLink = document.querySelector('a[href^="tel:"]');
+      const phoneLink = document.querySelector('[data-contact="phone"]');
       if (phoneLink && utils.buildPhoneLink) {
         phoneLink.href = utils.buildPhoneLink(cfg.phone);
         const valueEl = phoneLink.querySelector('.contact-card-value');
         if (valueEl) valueEl.textContent = cfg.phone;
+      }
+    }
+
+    if (cfg.phoneAlt) {
+      const phoneAltLink = document.querySelector('[data-contact="phone-alt"]');
+      if (phoneAltLink && utils.buildPhoneLink) {
+        phoneAltLink.href = utils.buildPhoneLink(cfg.phoneAlt);
+        const valueEl = phoneAltLink.querySelector('.contact-card-value');
+        if (valueEl) valueEl.textContent = cfg.phoneAlt;
       }
     }
 

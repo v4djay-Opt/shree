@@ -350,6 +350,7 @@
     if (!footer) return;
 
     const phoneLink = buildPhoneLink(cfg.phone || '');
+    const phoneAltLink = buildPhoneLink(cfg.phoneAlt || '');
     const waLink = buildWhatsAppLink(cfg.whatsappNumber || '', `Hi, I visited ${cfg.businessName || 'your website'} and have a question.`);
 
     const socialLinks = [
@@ -406,9 +407,10 @@
           <div class="footer-col">
             <h4 class="footer-title">Contact</h4>
             <ul class="footer-contact">
-              <li>${ICONS.phone} <a href="${phoneLink}">${cfg.phone || ''}</a></li>
-              <li>${ICONS.whatsapp} <a href="${waLink}" target="_blank" rel="noopener noreferrer">${cfg.whatsappNumber || ''}</a></li>
-              <li>${ICONS.mail} <a href="mailto:${cfg.email || ''}">${cfg.email || ''}</a></li>
+              <li>${ICONS.phone} <a href="${phoneLink}">${escapeHtml(cfg.phone || '')}</a></li>
+              ${cfg.phoneAlt ? `<li>${ICONS.phone} <a href="${phoneAltLink}">${escapeHtml(cfg.phoneAlt)}</a></li>` : ''}
+              <li>${ICONS.whatsapp} <a href="${waLink}" target="_blank" rel="noopener noreferrer">${escapeHtml(cfg.whatsappNumber || '')}</a></li>
+              <li>${ICONS.mail} <a href="mailto:${escapeHtml(cfg.email || '')}">${escapeHtml(cfg.email || '')}</a></li>
               <li>${ICONS.mapPin} ${escapeHtml(cfg.address || '')}</li>
             </ul>
           </div>
