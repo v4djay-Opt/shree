@@ -1,4 +1,4 @@
-# Shree Properties & Interiors - Website Guide
+# Shree Ganesh Realty - Website Guide
 
 A complete, production-ready static website for a real estate + interior design business. Built with HTML5, CSS3, vanilla JavaScript and JSON.
 

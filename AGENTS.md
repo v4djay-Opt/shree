@@ -1,7 +1,7 @@
 # Project Notes for AI Assistants
 
 ## Project
-Shree Properties & Interiors - static real estate + interior design website.
+Shree Ganesh Realty - static real estate + interior design website.
 
 ## Tech Stack
 - HTML5, CSS3, vanilla JavaScript

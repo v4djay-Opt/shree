@@ -1,5 +1,5 @@
 /**
- * Main shared JavaScript for Shree Properties & Interiors.
+ * Main shared JavaScript for Shree Ganesh Realty.
  * Handles header behaviour, mobile navigation, shared rendering,
  * UTM capture, lightbox, accordion, analytics placeholders and utilities.
  */
@@ -125,9 +125,8 @@
     const currentPath = window.location.pathname.split('/').pop() || 'index.html';
     const navItems = [
       { label: 'Home', href: 'index.html', match: ['index.html', ''] },
-      { label: 'Properties', href: 'properties.html', match: ['properties.html', 'property.html'] },
-      { label: 'Interior Design', href: 'interiors.html', match: ['interiors.html'] },
-      { label: 'Portfolio', href: 'portfolio.html', match: ['portfolio.html'] },
+      { label: 'Real Estate', href: 'properties.html', match: ['properties.html', 'property.html'] },
+      { label: 'Interiors', href: 'interiors.html', match: ['interiors.html', 'portfolio.html'] },
       { label: 'About', href: 'about.html', match: ['about.html'] },
       { label: 'Contact', href: 'contact.html', match: ['contact.html', 'thank-you.html'] }
     ];
@@ -141,8 +140,7 @@
       <a href="#main-content" class="skip-link">Skip to main content</a>
       <div class="container">
         <a href="index.html" class="logo" aria-label="${cfg.businessName || 'Home'}">
-          <span class="logo-icon">${ICONS.home}</span>
-          <span>Shree</span>
+          <img src="images/logo.png?v=2" alt="${escapeHtml(cfg.businessName || 'Shree Ganesh Realty')}" class="logo-img" width="443" height="330">
         </a>
         <nav class="desktop-nav" aria-label="Main navigation">
           <ul>
@@ -230,13 +228,12 @@
     const closeBtn = document.querySelector('.mobile-nav-close');
 
     if (header) {
-      window.addEventListener('scroll', () => {
-        if (window.scrollY > 20) {
-          header.classList.add('scrolled');
-        } else {
-          header.classList.remove('scrolled');
-        }
-      });
+      const updateHeader = () => {
+        const lightPage = Boolean(document.querySelector('.simple-page'));
+        header.classList.toggle('scrolled', lightPage || window.scrollY > 20);
+      };
+      updateHeader();
+      window.addEventListener('scroll', updateHeader, { passive: true });
     }
 
     let savedScrollTop = 0;
@@ -351,7 +348,7 @@
 
     const phoneLink = buildPhoneLink(cfg.phone || '');
     const phoneAltLink = buildPhoneLink(cfg.phoneAlt || '');
-    const waLink = buildWhatsAppLink(cfg.whatsappNumber || '', `Hi, I visited ${cfg.businessName || 'your website'} and have a question.`);
+    const socialWaLink = buildWhatsAppLink('919810130375', `Hi, I visited ${cfg.businessName || 'your website'} and have a question.`);
 
     const socialLinks = [
       { key: 'facebook', icon: ICONS.facebook },
@@ -365,59 +362,52 @@
         <div class="footer-grid">
           <div class="footer-brand">
             <a href="index.html" class="logo" aria-label="${cfg.businessName || 'Home'}">
-              <span class="logo-icon">${ICONS.home}</span>
-              <span>Shree</span>
+              <img src="images/logo.png?v=2" alt="${escapeHtml(cfg.businessName || 'Shree Ganesh Realty')}" class="logo-img" width="443" height="330">
             </a>
             <p>${escapeHtml(cfg.shortDescription || '')}</p>
             <div class="footer-social">
               ${socialLinks.map(s => `
                 <a href="${cfg.social[s.key]}" target="_blank" rel="noopener noreferrer" aria-label="${s.key}">${s.icon}</a>
               `).join('')}
+              <a href="${socialWaLink}" target="_blank" rel="noopener noreferrer" class="footer-social-whatsapp" aria-label="WhatsApp 9810130375">${ICONS.whatsapp}</a>
             </div>
           </div>
           <div class="footer-col">
-            <h4 class="footer-title">Properties</h4>
+            <h4 class="footer-title">Real Estate</h4>
             <ul class="footer-links">
-              <li><a href="properties.html">All Properties</a></li>
-              <li><a href="properties.html?type=Apartment">Apartments</a></li>
-              <li><a href="properties.html?type=Builder+Floor">Builder Floors</a></li>
-              <li><a href="properties.html?type=Residential+Plot">Residential Plots</a></li>
-              <li><a href="properties.html?type=Commercial">Commercial</a></li>
+              <li><a href="properties.html">All properties</a></li>
+              <li><a href="properties.html?category=Residential">Residential</a></li>
+              <li><a href="properties.html?category=Commercial">Commercial</a></li>
             </ul>
           </div>
           <div class="footer-col">
             <h4 class="footer-title">Interiors</h4>
             <ul class="footer-links">
-              <li><a href="interiors.html">Interior Design</a></li>
-              <li><a href="portfolio.html">Portfolio</a></li>
-              <li><a href="interiors.html#pricing">Pricing</a></li>
-              <li><a href="interiors.html#process">Process</a></li>
+              <li><a href="interiors.html">Home interiors</a></li>
+              <li><a href="interiors.html#pricing">Packages</a></li>
+              <li><a href="interiors.html#quote">Request a conversation</a></li>
             </ul>
           </div>
-          <div class="footer-col">
-            <h4 class="footer-title">Company</h4>
-            <ul class="footer-links">
-              <li><a href="about.html">About Us</a></li>
-              <li><a href="contact.html">Contact</a></li>
-              <li><a href="privacy-policy.html">Privacy Policy</a></li>
-              <li><a href="terms.html">Terms & Conditions</a></li>
-              <li><a href="disclaimer.html">Disclaimer</a></li>
-            </ul>
-          </div>
-          <div class="footer-col">
+          <div class="footer-col footer-col-contact">
             <h4 class="footer-title">Contact</h4>
             <ul class="footer-contact">
               <li>${ICONS.phone} <a href="${phoneLink}">${escapeHtml(cfg.phone || '')}</a></li>
               ${cfg.phoneAlt ? `<li>${ICONS.phone} <a href="${phoneAltLink}">${escapeHtml(cfg.phoneAlt)}</a></li>` : ''}
-              <li>${ICONS.whatsapp} <a href="${waLink}" target="_blank" rel="noopener noreferrer">${escapeHtml(cfg.whatsappNumber || '')}</a></li>
               <li>${ICONS.mail} <a href="mailto:${escapeHtml(cfg.email || '')}">${escapeHtml(cfg.email || '')}</a></li>
               <li>${ICONS.mapPin} ${escapeHtml(cfg.address || '')}</li>
             </ul>
           </div>
         </div>
+        <ul class="footer-legal">
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="privacy-policy.html">Privacy Policy</a></li>
+          <li><a href="terms.html">Terms & Conditions</a></li>
+          <li><a href="disclaimer.html">Disclaimer</a></li>
+        </ul>
         <div class="footer-bottom">
           <p>&copy; ${new Date().getFullYear()} ${escapeHtml(cfg.businessName || '')}. All rights reserved.</p>
-          <p>Real Estate & Interior Design Services</p>
+          <p class="footer-credit">Design and <span class="footer-heart" aria-hidden="true">❤︎</span> by <a href="https://optimaxstudio.com/" target="_blank" rel="noopener noreferrer">Optimax Studio</a></p>
         </div>
       </div>
     `;

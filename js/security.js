@@ -1,5 +1,5 @@
 /**
- * Security helpers for Shree Properties & Interiors.
+ * Security helpers for Shree Ganesh Realty.
  * Centralises input validation, output encoding and URL safety checks.
  */
 

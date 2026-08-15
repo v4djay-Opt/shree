@@ -1,6 +1,6 @@
 /**
  * Home page dynamic content renderer.
- * Loads featured properties, interior services, pricing and location tags from config + JSON.
+ * Renders interior services from SITE_CONFIG.
  */
 
 (function () {
@@ -23,11 +23,24 @@
     `).join('');
   }
 
+  function renderRealEstateServices() {
+    const container = document.getElementById('real-estate-services-grid');
+    if (!container || !cfg.realEstateServices) return;
+
+    container.innerHTML = cfg.realEstateServices.map(service => `
+      <div class="service-item">
+        <div class="service-icon">${ICONS.home || '✦'}</div>
+        <h3 class="service-title">${utils.escapeHtml(service.title)}</h3>
+        <p class="service-desc">${utils.escapeHtml(service.description)}</p>
+      </div>
+    `).join('');
+  }
+
   function renderInteriorPricing() {
     const container = document.getElementById('interior-pricing-grid');
     if (!container || !cfg.interiorPricing) return;
 
-    const keys = ['oneBhk', 'twoBhk', 'threeBhk', 'fourBhk'];
+    const keys = ['oneBhk', 'twoBhk', 'threeBhk'];
     container.innerHTML = keys.map(key => {
       const pkg = cfg.interiorPricing[key];
       if (!pkg) return '';
@@ -36,51 +49,54 @@
         <div class="pricing-card ${pkg.featured ? 'featured' : ''}">
           <h3 class="pricing-name">${utils.escapeHtml(pkg.label)}</h3>
           <div class="pricing-price">${utils.escapeHtml(pkg.priceDisplay || utils.formatPriceLabel(pkg.price))}</div>
-          <div class="pricing-unit">${utils.escapeHtml(pkg.unit)}</div>
+          <div class="pricing-unit">${utils.escapeHtml(pkg.unit || 'onwards')}</div>
           <ul class="pricing-features">
             ${features.map(f => `<li>${ICONS.check || '✓'} ${utils.escapeHtml(f)}</li>`).join('')}
           </ul>
-          <a href="interiors.html#quote" class="btn btn-outline btn-sm w-full">Get Free Estimate</a>
+          <a href="interiors.html#quote" class="btn btn-outline btn-sm w-full">Enquire</a>
         </div>
       `;
     }).join('');
   }
 
-  function renderLocationTags() {
-    const container = document.getElementById('real-estate-locations');
-    if (!container || !cfg.realEstateLocations) return;
+  function initHeroVideo() {
+    const host = document.querySelector('[data-hero-video]');
+    const mount = host && host.querySelector('.hero-bg-video-inner');
+    if (!host || !mount) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    container.innerHTML = cfg.realEstateLocations.map(loc => `
-      <a href="properties.html?location=${encodeURIComponent(loc)}" class="location-tag">${utils.escapeHtml(loc)}</a>
-    `).join('');
-  }
+    const id = host.getAttribute('data-hero-video');
+    if (!id || !/^[A-Za-z0-9_-]{11}$/.test(id)) return;
 
-  async function renderFeaturedProperties() {
-    const container = document.getElementById('featured-properties-grid');
-    if (!container || !window.PROPERTIES) return;
-
-    await window.PROPERTIES.loadProperties();
-    const properties = window.PROPERTIES.getFeatured(6);
-    window.PROPERTIES.renderPropertyGrid(container, properties);
-  }
-
-  async function renderCategoryCounts() {
-    if (!window.PROPERTIES) return;
-    await window.PROPERTIES.loadProperties();
-
-    document.querySelectorAll('[data-count]').forEach(el => {
-      const type = el.dataset.count;
-      const count = window.PROPERTIES.countByType(type);
-      el.textContent = count;
+    const params = new URLSearchParams({
+      autoplay: '1',
+      mute: '1',
+      loop: '1',
+      playlist: id,
+      controls: '0',
+      modestbranding: '1',
+      playsinline: '1',
+      rel: '0'
     });
+    if (window.location.protocol !== 'file:') {
+      params.set('origin', window.location.origin);
+    }
+
+    const iframe = document.createElement('iframe');
+    iframe.src = `https://www.youtube.com/embed/${id}?${params.toString()}`;
+    iframe.title = 'Background video';
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture');
+    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    iframe.setAttribute('tabindex', '-1');
+    iframe.setAttribute('aria-hidden', 'true');
+    mount.appendChild(iframe);
   }
 
   function init() {
+    initHeroVideo();
     renderInteriorServices();
+    renderRealEstateServices();
     renderInteriorPricing();
-    renderLocationTags();
-    renderFeaturedProperties();
-    renderCategoryCounts();
   }
 
   if (document.readyState === 'loading') {

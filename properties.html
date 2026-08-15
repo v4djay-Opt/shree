@@ -2,22 +2,22 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" href="favicon.png?v=2">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Properties for Sale in Gurgaon &amp; Delhi NCR | Shree Properties</title>
-  <meta name="description" content="Browse apartments, builder floors, villas, plots and commercial properties for sale in Gurgaon and Delhi NCR. Filter by location, type, configuration and budget.">
+  <title>Properties in Gurugram | Shree Ganesh Realty</title>
+  <meta name="description" content="Browse residential and commercial properties in Gurugram. Sort by category and share your requirement with Shree Ganesh Realty.">
   <meta name="robots" content="index, follow">
-  <link rel="canonical" href="https://www.shreeproperties.com/properties.html">
+  <link rel="canonical" href="https://www.shriganeshrealty.com/properties.html">
 
-  <meta property="og:title" content="Properties for Sale in Gurgaon & Delhi NCR | Shree Properties">
-  <meta property="og:description" content="Browse curated apartments, builder floors, villas, plots and commercial properties for sale.">
+  <meta property="og:title" content="Properties in Gurugram | Shree Ganesh Realty">
+  <meta property="og:description" content="Residential and commercial properties in Gurugram.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://www.shreeproperties.com/properties.html">
+  <meta property="og:url" content="https://www.shriganeshrealty.com/properties.html">
   <meta property="og:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Properties for Sale in Gurgaon & Delhi NCR">
-  <meta name="twitter:description" content="Browse curated properties for sale in Gurgaon and Delhi NCR.">
+  <meta name="twitter:title" content="Properties in Gurugram | Shree Ganesh Realty">
+  <meta name="twitter:description" content="Residential and commercial properties in Gurugram.">
   <meta name="twitter:image" content="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,8 +35,8 @@
     <section class="page-header" aria-labelledby="page-title">
       <div class="container">
         <span class="section-label">Real Estate</span>
-        <h1 id="page-title" class="page-header-title">Properties for Sale</h1>
-        <p class="page-header-lead">Explore apartments, builder floors, villas, plots and commercial spaces across Gurgaon and Delhi NCR. Use the filters to find your match.</p>
+        <h1 id="page-title" class="page-header-title">Properties in Gurugram</h1>
+        <p class="page-header-lead">Residential apartments, commercial properties, new launches, ready-to-move homes and resale opportunities. Sort by category to see what you need.</p>
         <nav aria-label="Breadcrumb" class="breadcrumb">
           <a href="index.html">Home</a>
           <span class="breadcrumb-separator">/</span>
@@ -47,53 +47,32 @@
 
     <section class="section" aria-label="Property listings">
       <div class="container">
+        <div class="property-category-tabs" role="tablist" aria-label="Sort by category">
+          <button type="button" data-category-tab="" class="active">All</button>
+          <button type="button" data-category-tab="Residential">Residential</button>
+          <button type="button" data-category-tab="Commercial">Commercial</button>
+        </div>
+
         <form id="property-filters" class="filters-bar" aria-label="Property filters">
           <div class="filter-group">
-            <label for="filter-location">Location</label>
-            <select id="filter-location" name="location">
-              <option value="">All Locations</option>
+            <label for="filter-category">Category</label>
+            <select id="filter-category" name="category">
+              <option value="">All</option>
+              <option value="Residential">Residential</option>
+              <option value="Commercial">Commercial</option>
             </select>
           </div>
           <div class="filter-group">
-            <label for="filter-type">Property Type</label>
-            <select id="filter-type" name="type">
-              <option value="">All Types</option>
-            </select>
-          </div>
-          <div class="filter-group">
-            <label for="filter-config">Configuration</label>
-            <select id="filter-config" name="config">
-              <option value="">All Configurations</option>
-            </select>
-          </div>
-          <div class="filter-group">
-            <label for="filter-status">Status</label>
-            <select id="filter-status" name="status">
-              <option value="">All Status</option>
-            </select>
-          </div>
-          <div class="filter-group">
-            <label for="filter-price">Price Range</label>
-            <select id="filter-price" name="price">
-              <option value="">Any Price</option>
-              <option value="0-5000000">Under ₹50 Lakh</option>
-              <option value="5000000-10000000">₹50 Lakh - ₹1 Cr</option>
-              <option value="10000000-20000000">₹1 Cr - ₹2 Cr</option>
-              <option value="20000000-50000000">₹2 Cr - ₹5 Cr</option>
-              <option value="50000000-999999999">Above ₹5 Cr</option>
-            </select>
-          </div>
-          <div class="filter-group">
-            <label for="filter-sort">Sort By</label>
+            <label for="filter-sort">Sort</label>
             <select id="filter-sort" name="sort">
               <option value="featured">Featured</option>
+              <option value="recent">Recently added</option>
               <option value="price-asc">Price: Low to High</option>
               <option value="price-desc">Price: High to Low</option>
-              <option value="recent">Recently Added</option>
             </select>
           </div>
           <div class="filter-actions">
-            <button type="submit" class="btn btn-primary">Search</button>
+            <button type="submit" class="btn btn-primary">Apply</button>
             <button type="button" id="clear-filters" class="btn btn-outline">Clear</button>
           </div>
         </form>
@@ -102,20 +81,18 @@
           <div id="property-count" class="text-muted">Loading properties...</div>
         </div>
 
-        <div id="property-grid" class="grid grid-3">
-          <!-- Populated by JS -->
-        </div>
+        <div id="property-grid" class="grid grid-3"></div>
       </div>
     </section>
 
     <section class="section bg-dark final-cta">
       <div class="container">
         <span class="section-label">Need Help?</span>
-        <h2 class="section-title mx-auto">Can not find what you are looking for?</h2>
-        <p class="section-description mx-auto">Tell us your requirement and we will shortlist properties that match your needs.</p>
+        <h2 class="section-title mx-auto">Share your property requirement</h2>
+        <p class="section-description mx-auto">Tell us whether you are looking at residential or commercial, and we will continue with a clear, practical conversation.</p>
         <div class="btn-group justify-center mt-xl">
           <a href="contact.html" class="btn btn-primary btn-lg">Send Requirement</a>
-          <a href="https://wa.me/919810130375?text=Hi%2C%20I%20am%20looking%20for%20a%20property%20in%20Gurgaon.%20Please%20help%20me%20shortlist%20options." target="_blank" rel="noopener noreferrer" class="btn btn-white btn-lg">WhatsApp Us</a>
+          <a href="https://wa.me/919810130375?text=Hi%2C%20I%20am%20looking%20for%20a%20property%20in%20Gurugram." target="_blank" rel="noopener noreferrer" class="btn btn-white btn-lg">WhatsApp Us</a>
         </div>
       </div>
     </section>
@@ -124,7 +101,7 @@
   <footer class="site-footer" data-footer></footer>
 
   <script src="js/config.js" defer></script>
-<script src="js/security.js" defer></script>
+  <script src="js/security.js" defer></script>
   <script src="js/main.js" defer></script>
   <script src="js/properties.js" defer></script>
   <script src="js/forms.js" defer></script>

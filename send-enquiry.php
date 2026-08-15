@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 /**
- * Secure enquiry form handler for Shree Properties & Interiors.
+ * Secure enquiry form handler for Shree Ganesh Realty.
  *
  * Designed for shared hosting / cPanel environments.
  * Before enabling, configure recipient details in private/mail-config.php.

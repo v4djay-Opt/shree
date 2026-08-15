@@ -59,7 +59,9 @@
     const price = property.priceDisplay || utils.formatPriceLabel(property.startingPrice);
     const size = property.minimumSize && property.maximumSize
       ? `${property.minimumSize}-${property.maximumSize} ${property.sizeUnit}`
-      : (property.sizeUnit ? `${property.minimumSize || property.maximumSize || ''} ${property.sizeUnit}` : '');
+      : (property.minimumSize || property.maximumSize
+        ? `${property.minimumSize || property.maximumSize} ${property.sizeUnit || ''}`
+        : '');
 
     return `
       <article class="card property-card">
@@ -74,6 +76,8 @@
           <h3 class="card-title"><a href="${detailLink}">${utils.escapeHtml(property.projectName)}</a></h3>
           <p class="card-location">${utils.escapeHtml(property.location)}</p>
           <div class="card-meta">
+            <span>${utils.escapeHtml(getCategory(property))}</span>
+            <span>•</span>
             <span>${utils.escapeHtml(property.propertyType)}</span>
             <span>•</span>
             <span>${utils.escapeHtml(property.configuration)}</span>
@@ -101,7 +105,7 @@
         <div class="empty-state">
           <div class="empty-state-icon">${ICONS.home || ''}</div>
           <h3>No properties found</h3>
-          <p class="text-muted">Try adjusting your filters or browse all properties.</p>
+          <p class="text-muted">No properties match this category yet. Share your requirement and we will continue the conversation.</p>
           <button class="btn btn-outline mt-md" id="clear-filters">Clear Filters</button>
         </div>
       `;
@@ -156,6 +160,7 @@
   function readFiltersFromURL() {
     const params = new URLSearchParams(window.location.search);
     return {
+      category: params.get('category') || '',
       location: params.get('location') || params.get('city') || params.get('microLocation') || '',
       type: params.get('type') || '',
       config: params.get('config') || '',
@@ -168,7 +173,7 @@
   function applyFilters() {
     const params = new URLSearchParams();
 
-    ['location', 'type', 'config', 'status', 'price', 'sort'].forEach(key => {
+    ['category', 'location', 'type', 'config', 'status', 'price', 'sort'].forEach(key => {
       const el = document.getElementById(`filter-${key}`);
       if (el) {
         filters[key] = el.value;
@@ -182,13 +187,33 @@
     window.history.replaceState({}, '', newUrl);
 
     runFilter();
+    document.querySelectorAll('[data-category-tab]').forEach(tab => {
+      const value = (tab.getAttribute('data-category-tab') || '').toLowerCase();
+      const current = (filters.category || '').toLowerCase();
+      tab.classList.toggle('active', value === current);
+    });
+  }
+
+  function getCategory(property) {
+    if (property.category) return property.category;
+    const type = (property.propertyType || '').toLowerCase();
+    if (type.includes('commercial') || type.includes('office') || type.includes('shop') || type.includes('retail')) {
+      return 'Commercial';
+    }
+    return 'Residential';
   }
 
   function matchesFilter(property, filters) {
-    const loc = filters.location.toLowerCase();
-    const type = filters.type.toLowerCase();
-    const config = filters.config.toLowerCase();
-    const status = filters.status.toLowerCase();
+    const loc = (filters.location || '').toLowerCase();
+    const type = (filters.type || '').toLowerCase();
+    const config = (filters.config || '').toLowerCase();
+    const status = (filters.status || '').toLowerCase();
+    const category = (filters.category || '').toLowerCase();
+
+    if (category) {
+      const propertyCategory = getCategory(property).toLowerCase();
+      if (propertyCategory !== category) return false;
+    }
 
     if (loc && !(
       (property.location && property.location.toLowerCase().includes(loc)) ||
@@ -258,6 +283,7 @@
 
   function setFilterValues() {
     const mapping = {
+      category: filters.category,
       location: filters.location,
       type: filters.type,
       config: filters.config,
@@ -281,7 +307,35 @@
     filters = readFiltersFromURL();
     setFilterValues();
     bindFilters();
+    bindCategoryTabs();
     runFilter();
+  }
+
+  function bindCategoryTabs() {
+    const tabs = document.querySelectorAll('[data-category-tab]');
+    if (!tabs.length) return;
+
+    function markActive() {
+      const current = (filters.category || '').toLowerCase();
+      tabs.forEach(tab => {
+        const value = (tab.getAttribute('data-category-tab') || '').toLowerCase();
+        tab.classList.toggle('active', value === current);
+      });
+    }
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', (e) => {
+        e.preventDefault();
+        const value = tab.getAttribute('data-category-tab') || '';
+        const select = document.getElementById('filter-category');
+        if (select) select.value = value;
+        filters.category = value;
+        applyFilters();
+        markActive();
+      });
+    });
+
+    markActive();
   }
 
   // ============================================================
