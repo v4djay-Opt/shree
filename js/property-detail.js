@@ -272,8 +272,14 @@
 
   function renderGallery(property) {
     const container = document.getElementById('gallery-grid');
-    if (!container || !property.gallery || !property.gallery.length) {
+    const section = document.getElementById('gallery-section');
+    function hide() {
       if (container) container.innerHTML = '';
+      if (section) section.classList.add('hidden');
+    }
+
+    if (!container || !property.gallery || !property.gallery.length) {
+      hide();
       return;
     }
 
@@ -282,9 +288,11 @@
       .map((src, i) => ({ src, alt: `${property.projectName} image ${i + 1}`, caption: `${property.projectName} - ${i + 1}` }));
 
     if (!images.length) {
-      if (container) container.innerHTML = '';
+      hide();
       return;
     }
+
+    if (section) section.classList.remove('hidden');
 
     container.innerHTML = `
       ${images.map((img, i) => `
@@ -304,8 +312,14 @@
 
   function renderFloorPlans(property) {
     const container = document.getElementById('floor-plans');
-    if (!container || !property.floorPlans || !property.floorPlans.length) {
+    const section = document.getElementById('floor-plans-section');
+    function hide() {
       if (container) container.innerHTML = '';
+      if (section) section.classList.add('hidden');
+    }
+
+    if (!container || !property.floorPlans || !property.floorPlans.length) {
+      hide();
       return;
     }
 
@@ -314,9 +328,11 @@
       .map((src, i) => ({ src, alt: `${property.projectName} floor plan ${i + 1}`, caption: `Floor Plan ${i + 1}` }));
 
     if (!images.length) {
-      if (container) container.innerHTML = '';
+      hide();
       return;
     }
+
+    if (section) section.classList.remove('hidden');
 
     container.innerHTML = `
       <h2 class="section-title mb-md">Floor Plans</h2>

@@ -51,15 +51,16 @@
       ],
       "gallery": [
         "images/properties/ashiana-amarah/01-banner.webp",
-        "images/properties/ashiana-amarah/03-external-1.png",
         "images/properties/ashiana-amarah/02-view.webp",
+        "images/properties/ashiana-amarah/03-external-1.png",
+        "images/properties/ashiana-amarah/04-external-2.png",
+        "images/properties/ashiana-amarah/05-gallery.webp",
+        "images/properties/ashiana-amarah/07-site-layout.jpg",
         "images/properties/ashiana-amarah/08-view-2.webp",
         "images/properties/ashiana-amarah/09-view-4.webp",
         "images/properties/ashiana-amarah/10-view-5.webp",
         "images/properties/ashiana-amarah/11-view-12.webp",
-        "images/properties/ashiana-amarah/04-external-2.png",
         "images/properties/ashiana-amarah/12-external-3.png",
-        "images/properties/ashiana-amarah/05-gallery.webp",
         "images/properties/ashiana-amarah/13-d14.webp",
         "images/properties/ashiana-amarah/14-d15.webp",
         "images/properties/ashiana-amarah/15-d21.webp"
@@ -201,9 +202,8 @@
       "shortDescription": "Integrated township living at DLF Garden City, Gurugram — independent floors and residential plots in the Sector 93 / Hayatpur belt, near our Hayatpur office.",
       "fullDescription": "DLF Garden City in Gurugram is an integrated township setting around Sector 93 and Hayatpur. Buyers typically look at independent floors (including DLF Gardencity Enclave low-rise floors — basement + stilt + four floors, one home per level) and residential plots inside the wider Garden City fabric. The Enclave pocket is a gated community of about 27 acres with club and landscape access; floors are generally 3 and 4 BHK formats. Connectivity draws on NH-48, the Dwarka Expressway and the SPR/CPR grid. Inventory, possession and plot vs floor choice vary by pocket — we start with your requirement and walk the options on site. Details here are for guidance; confirm current availability, RERA and pricing with us.",
       "gallery": [
-        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80"
+        "images/properties/dlf-garden-city/01.jpg",
+        "images/properties/dlf-garden-city/02.jpg"
       ],
       "seoTitle": "DLF Garden City Gurugram | Floors & Plots | Shree Ganesh Realty",
       "seoDescription": "Independent floors and residential plots at DLF Garden City, Sector 93 / Hayatpur, Gurugram. Enquire with Shree Ganesh Realty."
@@ -285,9 +285,16 @@
       "shortDescription": "Residential apartments at Rising Homes, Sector 92, Gurugram — a large group-housing community of about 48 acres with 3 and 4 BHK homes.",
       "fullDescription": "Rising Homes in Sector 92, Gurugram is a large residential apartment community on about 19.4 hectares (48 acres), planned for over 2,600 families with substantial open area. The project was earlier associated with SARE Homes and has been repositioned as Rising Homes, with later delivery supported by Eka Life and the Dhoot Group. Typical conversations are around 3 and 4 BHK apartments. The site sits in New Gurugram with access toward NH-48, SPR and the Dwarka Expressway. Some towers have already been handed over; later phases have had a longer journey — we will be clear about which tower you are buying and the current possession or resale status. Prices on request.",
       "gallery": [
-        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498b?auto=format&fit=crop&w=1200&q=80"
+        "images/properties/rising-homes-92/01.webp",
+        "images/properties/rising-homes-92/02.webp",
+        "images/properties/rising-homes-92/03.webp",
+        "images/properties/rising-homes-92/04.webp",
+        "images/properties/rising-homes-92/05.webp",
+        "images/properties/rising-homes-92/06.webp",
+        "images/properties/rising-homes-92/07.webp",
+        "images/properties/rising-homes-92/08.webp",
+        "images/properties/rising-homes-92/09.webp",
+        "images/properties/rising-homes-92/10.webp"
       ],
       "seoTitle": "Rising Homes Sector 92 Gurugram | 3 & 4 BHK | Shree Ganesh Realty",
       "seoDescription": "Rising Homes apartments in Sector 92, Gurugram. 3 and 4 BHK group housing. Enquire with Shree Ganesh Realty."
@@ -370,9 +377,11 @@
       "shortDescription": "Luxury residential apartments at Godrej Air, Sector 85, Gurugram — 2, 3 and 4 BHK homes in a Godrej Properties high-rise community.",
       "fullDescription": "Godrej Air in Sector 85, Gurugram is a luxury apartment project by Godrej Properties, typically discussed as 2, 3 and 4 BHK residences across multiple towers on a site of about 10 acres. The New Gurugram location is used for both end-use and resale conversations. Some towers have been offered as ready to move; other phases have had later possession timelines — we treat status as tower-specific and verify before a visit. Amenities commonly include club, kids’ areas, parking and security. Pricing moves with floor, view and whether the unit is primary or resale, so we quote on request after understanding your configuration.",
       "gallery": [
-        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80"
+        "images/properties/godrej-air/01.jpg",
+        "images/properties/godrej-air/02.jpg",
+        "images/properties/godrej-air/03.jpg",
+        "images/properties/godrej-air/04.jpg",
+        "images/properties/godrej-air/05.jpg"
       ],
       "seoTitle": "Godrej Air Sector 85 Gurugram | Luxury Apartments | Shree Ganesh Realty",
       "seoDescription": "Godrej Air luxury 2, 3 and 4 BHK apartments in Sector 85, Gurugram. Enquire with Shree Ganesh Realty."
@@ -454,9 +463,11 @@
       "shortDescription": "Residential group housing at Greenopolis, Sector 89, Gurugram — apartment inventory where tower status and paperwork must be checked carefully before you decide.",
       "fullDescription": "Greenopolis in Sector 89, Gurugram is a large residential group-housing project of apartments (commonly 2, 3 and 4 BHK) on a substantial land parcel in New Gurugram. The project has a well-known delivery history, including an earlier joint-venture phase and later work under Orris. Some towers have been offered as ready; others need a tower-by-tower check of possession, OC and title. We will not oversell this. If you are considering Greenopolis, we start with which tower, who you would buy from, and what the papers show — then a site visit. Prices on request. Connectivity is toward NH-48, Pataudi Road and the Dwarka Expressway belt.",
       "gallery": [
-        "https://images.unsplash.com/photo-1600047509807-ba8b95e7e20b?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80"
+        "images/properties/greenopolis/01.jpg",
+        "images/properties/greenopolis/02.jpg",
+        "images/properties/greenopolis/03.jpg",
+        "images/properties/greenopolis/04.jpg",
+        "images/properties/greenopolis/05.jpg"
       ],
       "seoTitle": "Greenopolis Sector 89 Gurugram | Apartments | Shree Ganesh Realty",
       "seoDescription": "Greenopolis residential apartments in Sector 89, Gurugram. Tower-wise guidance from Shree Ganesh Realty."
@@ -622,9 +633,11 @@
       "shortDescription": "Independent floors at Signature Global City 93, Gurugram — 2 and 3 BHK low-rise floors in Sector 93, near DLF Garden City and Ashiana Amarah.",
       "fullDescription": "Signature Global City 93 in Sector 93, Gurugram is a low-rise independent-floor project: typically 2 BHK and 3 BHK floors (including study variants) rather than high-rise apartments. The site is discussed as sitting on a wide sector road in New Gurugram, close to the Garden City / Amarah / JMS Crosswalk belt. Published possession for phases has been indicated around November 2027 — we reconfirm for the tower and floor you want. Amenities are community-level (landscape, sports, club as per brochure). Pricing is quoted on request after configuration and floor level. Details are for guidance; verify RERA, area and payment plan with us.",
       "gallery": [
-        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80"
+        "images/properties/signature-global-city-93/01.webp",
+        "images/properties/signature-global-city-93/02.webp",
+        "images/properties/signature-global-city-93/03.webp",
+        "images/properties/signature-global-city-93/04.webp",
+        "images/properties/signature-global-city-93/05.png"
       ],
       "seoTitle": "Signature Global City 93 Gurugram | Independent Floors | Shree Ganesh Realty",
       "seoDescription": "Signature Global City 93 independent 2 and 3 BHK floors in Sector 93, Gurugram. Enquire with Shree Ganesh Realty."
@@ -706,9 +719,11 @@
       "shortDescription": "Independent floors at Signature Global City 92, Gurugram — low-rise 2 and 3 BHK floors on about 10.3 acres in Sector 92.",
       "fullDescription": "Signature Global City 92 in Sector 92, Gurugram is a low-rise independent-floor development (commonly described as about 10.3 acres) with 2 BHK and 3 BHK floors. It is positioned as a green-building / low-rise product in the same sector as Rising Homes and Ansal Heights, with highway and expressway access. Conversations are about floor level, size and whether you want a 2 BHK or 3 BHK plate. Possession and remaining inventory should be confirmed on the visit. Prices on request.",
       "gallery": [
-        "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=1200&q=80"
+        "images/properties/signature-global-city-92/01.webp",
+        "images/properties/signature-global-city-92/02.webp",
+        "images/properties/signature-global-city-92/03.webp",
+        "images/properties/signature-global-city-92/04.webp",
+        "images/properties/signature-global-city-92/05.jpg"
       ],
       "seoTitle": "Signature Global City 92 Gurugram | Independent Floors | Shree Ganesh Realty",
       "seoDescription": "Signature Global City 92 independent floors in Sector 92, Gurugram. Enquire with Shree Ganesh Realty."
@@ -793,9 +808,13 @@
       "shortDescription": "Commercial high-street retail at JMS Crosswalk, Sector 93, Gurugram — shops, food court and office space on a 2-acre plot at a wide-road junction.",
       "fullDescription": "JMS Crosswalk in Sector 93, Gurugram is a high-street commercial project by JMS Buildtech on about 2 acres, with Spanish-inspired architecture. It is planned as a mix of retail shops (including double-height ground-floor retail with mezzanine on some units), office space, food court and related F&B. The site is described at the intersection of two 84-metre roads, surrounded by a large residential catchment (DLF Garden City, Ashiana Amarah and other Sector 93 housing). Current conversations are typically ready or resale shops. Unit size, floor (ground vs upper), and whether you need frontage or food-court inventory all change the price — we quote on request after a site walk.",
       "gallery": [
-        "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80"
+        "images/properties/jms-crosswalk/01.webp",
+        "images/properties/jms-crosswalk/02.webp",
+        "images/properties/jms-crosswalk/03.jpg",
+        "images/properties/jms-crosswalk/04.jpg",
+        "images/properties/jms-crosswalk/05.jpg",
+        "images/properties/jms-crosswalk/06.jpg",
+        "images/properties/jms-crosswalk/07.jpg"
       ],
       "seoTitle": "JMS Crosswalk Sector 93 Gurugram | Commercial Shops | Shree Ganesh Realty",
       "seoDescription": "JMS Crosswalk high-street retail and shops in Sector 93, Gurugram. Enquire with Shree Ganesh Realty."
@@ -961,9 +980,11 @@
       "shortDescription": "3 and 4 BHK apartments and penthouses at Raheja Sampada, Sector 92 — two towers within the larger Raheja Navodaya campus.",
       "fullDescription": "Raheja Sampada in Sector 92, Gurugram is a ready residential apartment product by Raheja Developers: typically 3 BHK, 4 BHK and penthouses across two towers (about 330 units). It sits inside the larger Raheja Navodaya campus (about 17 acres), so club, pool, roads and security are shared with Navodaya. Current conversations are almost always resale. Connectivity is the New Gurugram belt toward NH-48, IMT Manesar and the Dwarka Expressway. We confirm the tower, floor and society papers before a visit. Prices on request.",
       "gallery": [
-        "https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600607687644-c7171b42498b?auto=format&fit=crop&w=1200&q=80"
+        "images/properties/raheja-sampada/01.jpg",
+        "images/properties/raheja-sampada/03.jpg",
+        "images/properties/raheja-sampada/04.jpg",
+        "images/properties/raheja-sampada/05.jpg",
+        "images/properties/raheja-sampada/06.jpg"
       ],
       "seoTitle": "Raheja Sampada Sector 92 Gurugram | 3 & 4 BHK | Shree Ganesh Realty",
       "seoDescription": "Raheja Sampada 3 and 4 BHK apartments and penthouses in Sector 92, Gurugram. Enquire with Shree Ganesh Realty."
@@ -1047,9 +1068,12 @@
       "shortDescription": "Ready housing society at Raheja Navodaya, Sector 92 — about 17 acres, six towers and roughly 813 homes, including the Sampada towers.",
       "fullDescription": "Raheja Navodaya in Sector 92, Gurugram is a ready Raheja Developers campus of about 17 acres, described as six towers and around 813 homes. Raheja Sampada (3 and 4 BHK / penthouse towers) is part of this campus and shares roads, club and security. Buyers come to us for resale apartments across Navodaya, not a new launch. Amenities typically include club, pool, power backup and three-tier security. We match the tower and size to your budget, then verify papers. Prices on request.",
       "gallery": [
-        "https://images.unsplash.com/photo-1600047509807-ba8b95e7e20b?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=1200&q=80"
+        "images/properties/raheja-navodaya/01.jpg",
+        "images/properties/raheja-navodaya/02.jpg",
+        "images/properties/raheja-navodaya/03.jpg",
+        "images/properties/raheja-navodaya/04.jpg",
+        "images/properties/raheja-navodaya/05.jpg",
+        "images/properties/raheja-navodaya/06.jpg"
       ],
       "seoTitle": "Raheja Navodaya Sector 92 Gurugram | Apartments | Shree Ganesh Realty",
       "seoDescription": "Raheja Navodaya ready apartments in Sector 92, Gurugram, including Sampada. Enquire with Shree Ganesh Realty."
@@ -1131,9 +1155,11 @@
       "shortDescription": "Residential apartments at SARE Crescent Parc, Sector 92 — the original SARE Homes group-housing pocket; some later phases are also discussed as Rising Homes.",
       "fullDescription": "SARE Crescent Parc in Sector 92, Gurugram is the original SARE Homes apartment community in this sector (3 BHK and 4 BHK are the usual ask; 2 BHK also comes up). It is a large group-housing layout; published figures for the wider SARE campus have been in the tens of acres with multiple towers. Later, parts of this Sector 92 SARE story were repositioned as Rising Homes (Eka Life / Dhoot Group). We treat Crescent Parc and Rising Homes as related pockets, not as one interchangeable listing — we will tell you which gate, which tower and whose papers you are buying. Status is tower-specific. Prices on request.",
       "gallery": [
-        "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=80"
+        "images/properties/sare-crescent-parc/01.jpg",
+        "images/properties/sare-crescent-parc/02.webp",
+        "images/properties/sare-crescent-parc/03.webp",
+        "images/properties/sare-crescent-parc/04.webp",
+        "images/properties/sare-crescent-parc/05.webp"
       ],
       "seoTitle": "SARE Crescent Parc Sector 92 Gurugram | Apartments | Shree Ganesh Realty",
       "seoDescription": "SARE Crescent Parc apartments in Sector 92, Gurugram. Tower-wise guidance from Shree Ganesh Realty."
@@ -1216,9 +1242,16 @@
       "shortDescription": "Ready 3 and 4 BHK apartments at Bestech Park View Sanskruti, Sector 92 — a delivered Bestech community of about 12.7 acres.",
       "fullDescription": "Bestech Park View Sanskruti in Sector 92, Gurugram is a ready apartment project by Bestech Group: 3 BHK and 4 BHK homes on a campus of about 12.7 acres (hundreds of units; the developer has described hundreds of families already living there). It is a straightforward resale conversation in the same sector as Raheja Navodaya, Rising Homes and Signature Global City 92. Amenities typically include club, greens and security. Connectivity is New Gurugram — Pataudi Road, NH-48 and the Dwarka Expressway belt. We confirm the tower, size and society papers, then visit. Prices on request.",
       "gallery": [
-        "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=1200&q=80",
-        "https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=1200&q=80"
+        "images/properties/bestech-park-view-sanskruti/01.jpg",
+        "images/properties/bestech-park-view-sanskruti/02.jpg",
+        "images/properties/bestech-park-view-sanskruti/03.jpg",
+        "images/properties/bestech-park-view-sanskruti/04.jpg",
+        "images/properties/bestech-park-view-sanskruti/05.jpg",
+        "images/properties/bestech-park-view-sanskruti/06.jpg",
+        "images/properties/bestech-park-view-sanskruti/07.jpg",
+        "images/properties/bestech-park-view-sanskruti/08.jpg",
+        "images/properties/bestech-park-view-sanskruti/09.jpg",
+        "images/properties/bestech-park-view-sanskruti/10.jpg"
       ],
       "seoTitle": "Bestech Park View Sanskruti Sector 92 | 3 & 4 BHK | Shree Ganesh Realty",
       "seoDescription": "Bestech Park View Sanskruti ready 3 and 4 BHK apartments in Sector 92, Gurugram. Enquire with Shree Ganesh Realty."
