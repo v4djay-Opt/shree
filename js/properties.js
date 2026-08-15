@@ -16,18 +16,27 @@
   // ============================================================
   // Data loading
   // ============================================================
+  function embeddedProperties() {
+    const data = window.PROPERTY_DATA;
+    return data && Array.isArray(data.properties) ? data.properties : [];
+  }
+
   async function loadProperties() {
     try {
-      const response = await fetch('data/properties.json');
-      if (!response.ok) throw new Error('Failed to load properties');
-      const data = await response.json();
-      allProperties = data.properties || [];
-      return allProperties;
+      const response = await fetch('data/properties.json?v=20260815e', { cache: 'no-store' });
+      if (response.ok) {
+        const data = await response.json();
+        const list = data.properties || [];
+        if (list.length) {
+          allProperties = list;
+          return allProperties;
+        }
+      }
     } catch (error) {
-      console.error('Error loading properties:', error);
-      allProperties = [];
-      return allProperties;
+      console.warn('Property JSON fetch failed, using embedded listings.', error);
     }
+    allProperties = embeddedProperties();
+    return allProperties;
   }
 
   function getProperties() {
@@ -52,7 +61,37 @@
   // ============================================================
   // Rendering property cards
   // ============================================================
-  function renderPropertyCard(property) {
+  function layoutRowSizes(count) {
+    const rows = [];
+    let left = count;
+    while (left > 0) {
+      if (left === 1) {
+        rows.push(1);
+        left = 0;
+      } else if (left === 2) {
+        rows.push(2);
+        left = 0;
+      } else if (left % 3 === 0) {
+        rows.push(3);
+        left -= 3;
+      } else {
+        rows.push(2);
+        left -= 2;
+      }
+    }
+    return rows;
+  }
+
+  function layoutSpans(count) {
+    const spans = [];
+    layoutRowSizes(count).forEach(size => {
+      const span = size === 1 ? 12 : size === 2 ? 6 : 4;
+      for (let i = 0; i < size; i += 1) spans.push(span);
+    });
+    return spans;
+  }
+
+  function renderPropertyCard(property, span) {
     const waMessage = `Hi, I'm interested in ${property.projectName} at ${property.location}. Please share more details.`;
     const waLink = utils.buildWhatsAppLink(property.whatsappNumber || cfg.whatsappNumber, waMessage);
     const detailLink = `property.html?property=${encodeURIComponent(property.slug || property.id)}${utils.getUTMString('&')}`;
@@ -62,15 +101,24 @@
       : (property.minimumSize || property.maximumSize
         ? `${property.minimumSize || property.maximumSize} ${property.sizeUnit || ''}`
         : '');
+    const cover = property.gallery && property.gallery[0]
+      ? property.gallery[0]
+      : 'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80';
+    const spanClass = span === 12 ? 'span-12' : span === 6 ? 'span-6' : 'span-4';
 
     return `
-      <article class="card property-card">
+      <article class="card property-card property-card--${spanClass}">
         <a href="${detailLink}" class="card-media" aria-label="${utils.escapeHtml(property.projectName)}">
           ${property.featured ? `<span class="badge badge-dark">Featured</span>` : ''}
-          <img src="${property.gallery && property.gallery[0] ? property.gallery[0] : 'assets/images/placeholder-property.jpg'}"
+          <video class="card-media-video" muted loop playsinline preload="none" poster="${cover}" aria-hidden="true">
+            <source src="videos/hero.webm" type="video/webm">
+          </video>
+          <img src="${cover}"
                alt="${utils.escapeHtml(property.projectName)} - ${utils.escapeHtml(property.location)}"
                loading="lazy"
-               width="600" height="450">
+               width="600" height="450"
+               onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80';">
+          <span class="card-media-overlay"></span>
         </a>
         <div class="card-body">
           <h3 class="card-title"><a href="${detailLink}">${utils.escapeHtml(property.projectName)}</a></h3>
@@ -98,6 +146,20 @@
     `;
   }
 
+  function bindCardVideos(container) {
+    container.querySelectorAll('.property-card').forEach(card => {
+      const video = card.querySelector('.card-media-video');
+      const media = card.querySelector('.card-media');
+      if (!video || !media) return;
+      const play = () => { video.play().catch(() => {}); };
+      const stop = () => { video.pause(); };
+      media.addEventListener('mouseenter', play);
+      media.addEventListener('mouseleave', stop);
+      media.addEventListener('focusin', play);
+      media.addEventListener('focusout', stop);
+    });
+  }
+
   function renderPropertyGrid(container, properties) {
     if (!container) return;
     if (!properties || !properties.length) {
@@ -114,7 +176,9 @@
       return;
     }
 
-    container.innerHTML = properties.map(renderPropertyCard).join('');
+    const spans = layoutSpans(properties.length);
+    container.innerHTML = properties.map((property, i) => renderPropertyCard(property, spans[i])).join('');
+    bindCardVideos(container);
   }
 
   // ============================================================

@@ -33,9 +33,8 @@
   function showError(message) {
     const hero = document.getElementById('property-hero');
     if (hero) {
-      hero.innerHTML = `<div class="container"><div class="empty-state"><h2>${utils.escapeHtml(message)}</h2><a href="properties.html" class="btn btn-primary mt-md">View All Properties</a></div></div>`;
+      hero.innerHTML = `<div class="hero-overlay"></div><div class="container"><div class="empty-state"><h2>${utils.escapeHtml(message)}</h2><a href="properties.html" class="btn btn-primary mt-md">View All Properties</a></div></div>`;
     }
-    document.querySelectorAll('[data-property-detail]').forEach(el => el.classList.add('hidden'));
   }
 
   function renderPropertyDetail(property) {
@@ -49,6 +48,7 @@
     renderFloorPlans(property);
     renderLocation(property);
     renderRERA(property);
+    renderFAQ(property);
     renderStickyCTA(property);
     populateEnquiryForm(property);
   }
@@ -135,6 +135,27 @@
         { '@type': 'ListItem', position: 3, name: property.projectName }
       ]
     });
+
+    let faqSchema = document.getElementById('schema-faq');
+    if (property.faq && property.faq.length) {
+      if (!faqSchema) {
+        faqSchema = document.createElement('script');
+        faqSchema.id = 'schema-faq';
+        faqSchema.type = 'application/ld+json';
+        document.head.appendChild(faqSchema);
+      }
+      faqSchema.textContent = JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: property.faq.map(item => ({
+          '@type': 'Question',
+          name: item.q,
+          acceptedAnswer: { '@type': 'Answer', text: item.a }
+        }))
+      });
+    } else if (faqSchema) {
+      faqSchema.remove();
+    }
   }
 
   function safeImageUrl(src) {
@@ -149,13 +170,12 @@
     const waMessage = `Hi, I'm interested in ${property.projectName} at ${property.location}. Please share more details.`;
     const waLink = utils.buildWhatsAppLink(property.whatsappNumber || cfg.whatsappNumber, waMessage);
     const phoneLink = utils.buildPhoneLink(property.phone || cfg.phone);
-    const heroImage = safeImageUrl(property.gallery && property.gallery[0]);
 
     hero.innerHTML = `
-      <div class="hero-bg">
-        <img src="${heroImage}"
-             alt="${utils.escapeHtml(property.projectName)}"
-             width="1600" height="900" loading="eager">
+      <div class="hero-bg hero-bg-video">
+        <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
+          <source src="videos/hero.webm" type="video/webm">
+        </video>
       </div>
       <div class="hero-overlay"></div>
       <div class="container">
@@ -221,7 +241,7 @@
   function renderHighlights(property) {
     const container = document.getElementById('highlights');
     if (!container || !property.highlights || !property.highlights.length) {
-      if (container) container.closest('.section')?.classList.add('hidden');
+      if (container) container.innerHTML = '';
       return;
     }
     container.innerHTML = `
@@ -237,7 +257,7 @@
   function renderAmenities(property) {
     const container = document.getElementById('amenities');
     if (!container || !property.amenities || !property.amenities.length) {
-      if (container) container.closest('.section')?.classList.add('hidden');
+      if (container) container.innerHTML = '';
       return;
     }
     container.innerHTML = `
@@ -253,7 +273,7 @@
   function renderGallery(property) {
     const container = document.getElementById('gallery-grid');
     if (!container || !property.gallery || !property.gallery.length) {
-      if (container) container.closest('.section')?.classList.add('hidden');
+      if (container) container.innerHTML = '';
       return;
     }
 
@@ -262,7 +282,7 @@
       .map((src, i) => ({ src, alt: `${property.projectName} image ${i + 1}`, caption: `${property.projectName} - ${i + 1}` }));
 
     if (!images.length) {
-      if (container) container.closest('.section')?.classList.add('hidden');
+      if (container) container.innerHTML = '';
       return;
     }
 
@@ -285,7 +305,7 @@
   function renderFloorPlans(property) {
     const container = document.getElementById('floor-plans');
     if (!container || !property.floorPlans || !property.floorPlans.length) {
-      if (container) container.closest('.section')?.classList.add('hidden');
+      if (container) container.innerHTML = '';
       return;
     }
 
@@ -294,7 +314,7 @@
       .map((src, i) => ({ src, alt: `${property.projectName} floor plan ${i + 1}`, caption: `Floor Plan ${i + 1}` }));
 
     if (!images.length) {
-      if (container) container.closest('.section')?.classList.add('hidden');
+      if (container) container.innerHTML = '';
       return;
     }
 
@@ -354,6 +374,57 @@
     `;
   }
 
+  function renderFAQ(property) {
+    const container = document.getElementById('faq-section');
+    if (!container) return;
+    if (!property.faq || !property.faq.length) {
+      container.classList.add('hidden');
+      container.innerHTML = '';
+      return;
+    }
+
+    container.classList.remove('hidden');
+    const chevron = ICONS.chevronDown || '';
+    container.innerHTML = `
+      <div class="container">
+        <div class="section-header">
+          <span class="section-label">FAQ</span>
+          <h2 id="faq-heading" class="section-title">Questions about ${utils.escapeHtml(property.projectName)}</h2>
+        </div>
+        <div class="accordion" style="max-width: 800px; margin: 0 auto;">
+          ${property.faq.map((item, i) => `
+            <div class="accordion-item">
+              <button type="button" class="accordion-trigger" aria-expanded="false" id="faq-q-${i}">
+                <span>${utils.escapeHtml(item.q)}</span>
+                ${chevron}
+              </button>
+              <div class="accordion-panel">
+                <p>${utils.escapeHtml(item.a)}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll('.accordion-trigger').forEach(trigger => {
+      trigger.addEventListener('click', () => {
+        const item = trigger.closest('.accordion-item');
+        const accordion = item.closest('.accordion');
+        const isOpen = item.classList.contains('open');
+        accordion.querySelectorAll('.accordion-item.open').forEach(openItem => {
+          openItem.classList.remove('open');
+          const btn = openItem.querySelector('.accordion-trigger');
+          if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+        if (!isOpen) {
+          item.classList.add('open');
+          trigger.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+  }
+
   function renderRERA(property) {
     const container = document.getElementById('rera-section');
     if (!container) return;
@@ -394,9 +465,15 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function start() {
     if (document.querySelector('[data-property-detail]')) {
       loadPropertyData();
     }
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', start);
+  } else {
+    start();
+  }
 })();

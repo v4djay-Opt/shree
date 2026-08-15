@@ -37,15 +37,19 @@
 
   function isSafeUrl(url, allowedProtocols) {
     if (typeof url !== 'string') return false;
+    const trimmed = url.trim();
+    if (!trimmed || trimmed.toLowerCase().startsWith('javascript:')) return false;
+    if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(trimmed) && !trimmed.startsWith('//')) {
+      return true;
+    }
     const protocols = allowedProtocols || SAFE_PROTOCOLS;
     try {
-      const parsed = new URL(url, window.location.href);
+      const parsed = new URL(trimmed, window.location.href);
       if (!protocols.has(parsed.protocol)) return false;
       if (parsed.protocol === 'javascript:') return false;
       return true;
     } catch (e) {
-      // Relative URLs without protocol (e.g. "properties.html") are generally safe
-      return !url.trim().toLowerCase().startsWith('javascript:');
+      return false;
     }
   }
 

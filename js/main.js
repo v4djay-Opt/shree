@@ -608,6 +608,28 @@
     initLightbox();
     initAnalytics();
     preserveUTMs();
+    applyHeroVideo();
+  }
+
+  function applyHeroVideo() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const markup = `
+      <div class="hero-bg hero-bg-video">
+        <video autoplay muted loop playsinline preload="auto" aria-hidden="true">
+          <source src="videos/hero.webm" type="video/webm">
+        </video>
+      </div>
+    `;
+
+    document.querySelectorAll('.hero, .page-header').forEach(section => {
+      if (section.querySelector('.hero-bg-video')) return;
+      section.insertAdjacentHTML('afterbegin', markup);
+      if (!section.querySelector('.hero-overlay')) {
+        const video = section.querySelector('.hero-bg-video');
+        video.insertAdjacentHTML('afterend', '<div class="hero-overlay"></div>');
+      }
+    });
   }
 
   if (document.readyState === 'loading') {
